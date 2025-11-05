@@ -40,14 +40,16 @@
     // 경희대학교 국제캠퍼스 주요 건물 및 단과대 정보 (링크 포함)
     const locations = [
       {
-        name: "공과대학",
-        coords: [37.24615691029263, 127.08084065835392],
-        desc: "기계, 전자, 컴퓨터공학 등 공학 계열 전공이 위치합니다.",
-        link: "https://eng.khu.ac.kr/"
-      },
+ 	 name: "공과대학",
+  	coords: [37.24615691029263, 127.08084065835392],
+ 	 desc: "기계, 전자, 컴퓨터공학 등 공학 계열 전공이 위치합니다.",
+ 	 link: "https://eng.khu.ac.kr/",
+ 	 img: "./KakaoTalk_20251029_152606104_06.png"
+	},
+
       {
         name: "국제대학",
-        coords: [37.24297142771299, 127.08126271508718],
+        coords: [37.23990782929709, 127.0813270460393 ],
         desc: "국제학, 국제경영 등 글로벌 전공 중심 단과대학입니다.",
         link: "https://gip.khu.ac.kr/"
       },
@@ -88,20 +90,20 @@
         link: "https://eng.khu.ac.kr/"
       },
       {
-        name: "제2기숙사 A동",
-        coords: [37.24367727218569, 127.07672144260087],
-        desc: "학생 기숙사 A동 (남학생 기숙사)",
+        name: "제2기숙사 B동",
+        coords: [37.242694833365654, 127.07718253318049],
+        desc: "학생 기숙사 B동 (남학생 기숙사)",
         link: "https://www.khu.ac.kr/kor/campuslife/dormitory.do"
       },
       {
-        name: "제2기숙사 B동",
-        coords: [37.242694833365654, 127.07718253318049],
-        desc: "학생 기숙사 B동 (여학생 기숙사)",
+        name: "제2기숙사 A동",
+        coords: [37.24367727218569, 127.07672144260087],
+        desc: "학생 기숙사 A동 (여학생 기숙사)",
         link: "https://www.khu.ac.kr/kor/campuslife/dormitory.do"
       },
       {
         name: "우정원",
-        coords: [37.24473626912008, 127.08256867522727],
+        coords: [37.24598374799652, 127.07702809477692],
         desc: "경희대 상징적인 건물 중 하나로 다양한 행사와 모임이 열립니다.",
         link: "https://www.khu.ac.kr/kor/about/campus_info.do"
       },
@@ -120,17 +122,20 @@
     ];
 
     // 마커 추가 및 팝업 (하이퍼링크 포함)
-    locations.forEach((loc) => {
-      const popupContent = `
-        <b>${loc.name}</b><br>
-        ${loc.desc}<br>
-        <a href="${loc.link}" target="_blank" class="popup-link">자세히 보기 →</a>
-      `;
+    // 마커 추가 및 팝업 연결
+	locations.forEach((loc) => {
+  		const popupContent = `
+    			<b>${loc.name}</b><br>
+    			${loc.desc}<br>
+    			<a href="${loc.link}" target="_blank">홈페이지 이동</a><br>
+  			 ${loc.img ? `<img src="${loc.img}" alt="${loc.name}" width="200" style="margin-top:8px;border-radius:8px;">` : ""}
+  			`;
 
-      L.marker(loc.coords)
-        .addTo(map)
-        .bindPopup(popupContent);
-    });
+  		L.marker(loc.coords)
+    			.addTo(map)
+    			.bindPopup(popupContent);
+	});
+
   </script>
 </body>
 </html>
